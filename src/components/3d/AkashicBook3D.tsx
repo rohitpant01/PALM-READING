@@ -56,7 +56,7 @@ function ManuscriptPage({ isBack = false }: { isBack?: boolean }) {
         maxWidth={2.0}
         lineHeight={1.6}
         textAlign="center"
-        opacity={0.85}
+        fillOpacity={0.85}
         anchorX="center"
         anchorY="middle"
       >
@@ -71,7 +71,7 @@ function ManuscriptPage({ isBack = false }: { isBack?: boolean }) {
         maxWidth={2.0}
         lineHeight={1.8}
         textAlign="center"
-        opacity={0.85}
+        fillOpacity={0.85}
         anchorX="center"
         anchorY="middle"
       >
