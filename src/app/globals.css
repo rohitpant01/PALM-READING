@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: var(--font-heading), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  Theming Strategy:
+  Premium Luxury Spiritual Theme.
+  Background: Warm Ivory / Soft parchment
+  Foreground: Deep Taupe
+  Primary: Antique Gold
+  Secondary: Deep Burgundy
+*/
+@layer base {
+  :root, .dark {
+    /* Background: Warm Ivory #FAFAF8 */
+    --background: 60 14% 98%;
+    /* Foreground: Deep Taupe #2C2A29 */
+    --foreground: 15 4% 17%;
+
+    /* Card: Champagne #F5F0E6 */
+    --card: 40 43% 93%;
+    --card-foreground: 15 4% 17%;
+
+    --popover: 60 14% 98%;
+    --popover-foreground: 15 4% 17%;
+
+    /* Primary: Antique Gold #C8A97E */
+    --primary: 35 42% 64%;
+    --primary-foreground: 60 14% 98%;
+
+    /* Secondary: Deep Burgundy #5C2C35 */
+    --secondary: 349 35% 27%;
+    --secondary-foreground: 60 14% 98%;
+
+    /* Muted: Soft Champagne/Taupe */
+    --muted: 35 27% 88%;
+    --muted-foreground: 21 9% 50%;
+
+    /* Accent: Dusty Rose #CBA3A1 */
+    --accent: 3 26% 71%;
+    --accent-foreground: 15 4% 17%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 14% 98%;
+
+    --border: 35 12% 82%;
+    --input: 35 12% 82%;
+    --ring: 35 42% 64%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    background-image: 
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
+      radial-gradient(circle at top, rgba(200, 169, 126, 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+}
