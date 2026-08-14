@@ -5,25 +5,51 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float, Sparkles, Text, Edges } from "@react-three/drei";
 import * as THREE from "three";
 
-// Simulated ancient Sanskrit/Hindi manuscript text (Vedic Astrology Shlokas)
-const sanskritText = `
-ॐ भूर्भुवः स्वः
-तत्सवितुर्वरेण्यं
-भर्गो देवस्य धीमहि
-धियो यो नः प्रचोदयात्॥
+const shlokas = [
+  {
+    title: "१. गायत्री मन्त्र",
+    text: "ॐ भूर्भुवः स्वः ।\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि ।\nधियो यो नः प्रचोदयात् ॥"
+  },
+  {
+    title: "२. कर्मयोग",
+    text: "कर्मण्येवाधिकारस्ते\nमा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूः\nमा ते सङ्गोऽस्त्वकर्मणि ॥"
+  },
+  {
+    title: "३. आत्मज्ञान",
+    text: "न जायते म्रियते वा कदाचित्\nनायं भूत्वा भविता वा न भूयः ।\nअजो नित्यः शाश्वतोऽयं पुराणो\nन हन्यते हन्यमाने शरीरे ॥"
+  },
+  {
+    title: "४. शान्ति मन्त्र",
+    text: "ॐ सर्वे भवन्तु सुखिनः\nसर्वे सन्तु निरामयाः ।\nसर्वे भद्राणि पश्यन्तु\nमा कश्चिद्दुःखभाग्भवेत् ॥"
+  },
+  {
+    title: "५. दिव्य प्रकाश",
+    text: "असतो मा सद्गमय ।\nतमसो मा ज्योतिर्गमय ।\nमृत्योर्मामृतं गमय ॥"
+  },
+  {
+    title: "६. आत्मा और ब्रह्म",
+    text: "अहं ब्रह्मास्मि ।"
+  },
+  {
+    title: "७. पूर्णता मन्त्र",
+    text: "ॐ पूर्णमदः पूर्णमिदं\nपूर्णात् पूर्णमुदच्यते ।\nपूर्णस्य पूर्णमादाय\nपूर्णमेवावशिष्यते ॥"
+  },
+  {
+    title: "८. ज्ञान का प्रकाश",
+    text: "विद्यां चाविद्यां च\nयस्तद्वेदोभयं सह ।\nअविद्यया मृत्युं तीर्त्वा\nविद्ययाऽमृतमश्नुते ॥"
+  },
+  {
+    title: "९. मंगल मन्त्र",
+    text: "सर्वमङ्गलमाङ्गल्ये\nशिवे सर्वार्थसाधिके ।\nशरण्ये त्र्यम्बके गौरि\nनारायणि नमोऽस्तु ते ॥"
+  },
+  {
+    title: "१०. आन्तरिक शान्ति",
+    text: "ॐ द्यौः शान्तिरन्तरिक्षं शान्तिः\nपृथिवी शान्तिरापः शान्तिः ।\nओषधयः शान्तिर्वनस्पतयः शान्तिः\nविश्वे देवाः शान्तिर्ब्रह्म शान्तिः ।\nसर्वं शान्तिः शान्तिरेव शान्तिः\nसा मा शान्तिरेधि ॥"
+  }
+];
 
-ग्रहाणां चरितं स्वप्नो 
-निमित्तानि उपश्रुतिः। 
-तेषां फलविपाकेन 
-कालज्ञानं विधीयते॥
-
-यथा शिखा मयूराणां 
-नागानां मणयो यथा।
-तद्वद्वेदांगशास्त्राणां 
-गणितं मूर्धनि स्थितम्॥
-`;
-
-function ManuscriptPage({ isBack = false }: { isBack?: boolean }) {
+function ManuscriptPage({ isBack = false, shlokaIndex = 0 }: { isBack?: boolean, shlokaIndex?: number }) {
+  const shloka = shlokas[shlokaIndex % shlokas.length];
   return (
     <group rotation={[0, isBack ? Math.PI : 0, 0]} position={[0, 0, isBack ? -0.01 : 0.01]}>
       {/* Decorative Manuscript Border */}
@@ -59,8 +85,9 @@ function ManuscriptPage({ isBack = false }: { isBack?: boolean }) {
         fillOpacity={0.85}
         anchorX="center"
         anchorY="middle"
+        font="https://fonts.gstatic.com/s/notoserifdevanagari/v34/x3dYcl3IZKmUqiMk48ZHXJ5jwU-DZGRSaQ4Hh2dGyFzPLcQPVbnRNeFsw0xRWb6uxTA-ow-H.ttf"
       >
-        {`ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं`}
+        {shloka.title}
       </Text>
 
       {/* Text Block Bottom */}
@@ -74,8 +101,9 @@ function ManuscriptPage({ isBack = false }: { isBack?: boolean }) {
         fillOpacity={0.85}
         anchorX="center"
         anchorY="middle"
+        font="https://fonts.gstatic.com/s/notoserifdevanagari/v34/x3dYcl3IZKmUqiMk48ZHXJ5jwU-DZGRSaQ4Hh2dGyFzPLcQPVbnRNeFsw0xRWb6uxTA-ow-H.ttf"
       >
-        {`ग्रहाणां चरितं स्वप्नो\nनिमित्तानि उपश्रुतिः।\nतेषां फलविपाकेन\nकालज्ञानं विधीयते॥`}
+        {shloka.text}
       </Text>
     </group>
   );
@@ -128,10 +156,10 @@ function TurningPage({ index, totalPages }: { index: number, totalPages: number 
         </mesh>
         
         {/* Manuscript content front (Right Side) */}
-        <ManuscriptPage isBack={false} />
+        <ManuscriptPage isBack={false} shlokaIndex={(index * 2) % 10} />
         
         {/* Manuscript content back (Left Side) */}
-        <ManuscriptPage isBack={true} />
+        <ManuscriptPage isBack={true} shlokaIndex={(index * 2 + 1) % 10} />
 
         {/* Gold edge */}
         <mesh material={edgeMaterial} position={[1.34, 0, 0]}>
@@ -144,15 +172,25 @@ function TurningPage({ index, totalPages }: { index: number, totalPages: number 
 
 export function AkashicBook3D() {
   const groupRef = useRef<THREE.Group>(null);
-  const { mouse } = useThree();
+  const { mouse, viewport } = useThree();
   const targetRotation = useRef({ x: 0, y: 0 });
+
+  useFrame((state) => {
+    if (groupRef.current) {
+      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 - 0.2;
+      targetRotation.current.x = mouse.y * 0.15;
+      targetRotation.current.y = mouse.x * 0.15;
+      
+      groupRef.current.rotation.x += (targetRotation.current.x - groupRef.current.rotation.x) * 0.05;
+      groupRef.current.rotation.y += (targetRotation.current.y - groupRef.current.rotation.y) * 0.05;
+    }
+  });
 
   // Materials
   const antiqueLeather = new THREE.MeshStandardMaterial({
-    color: "#3A1A20", // Very dark ancient burgundy leather
-    roughness: 0.9,
+    color: "#5C2C35", // Deep Burgundy
+    roughness: 0.8,
     metalness: 0.1,
-    bumpScale: 0.05,
   });
 
   const antiqueGold = new THREE.MeshStandardMaterial({
@@ -166,26 +204,27 @@ export function AkashicBook3D() {
     roughness: 1,
   });
 
-  useFrame((state) => {
-    if (groupRef.current) {
-      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 - 0.2;
-      targetRotation.current.x = mouse.y * 0.15;
-      targetRotation.current.y = mouse.x * 0.15;
-      
-      groupRef.current.rotation.x += (targetRotation.current.x - groupRef.current.rotation.x) * 0.05;
-      groupRef.current.rotation.y += (targetRotation.current.y - groupRef.current.rotation.y) * 0.05;
-    }
+  const goldLeaf = new THREE.MeshStandardMaterial({
+    color: "#C7A66A", // Antique Gold
+    metalness: 0.9,
+    roughness: 0.3,
+  });
+
+  const parchment = new THREE.MeshStandardMaterial({
+    color: "#E5DFD3", // Aged paper
+    roughness: 0.9,
+    metalness: 0.05,
   });
 
   const numPages = 6;
 
   return (
-    <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.5}>
-      <ambientLight intensity={0.6} />
+    <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
+      <ambientLight intensity={0.4} />
       <directionalLight position={[5, 10, 5]} intensity={1.2} color="#FCFBF7" castShadow />
       <directionalLight position={[-5, -5, -5]} intensity={0.5} color="#C7A66A" />
 
-      <group ref={groupRef} rotation={[-0.2, -0.4, 0]} scale={0.7}>
+      <group ref={groupRef} rotation={[-0.2, -0.4, 0]} scale={(viewport.width < 4) ? 0.35 : 0.7}>
         
         {/* Book Spine */}
         <mesh position={[0, 0, -0.2]} material={antiqueLeather} castShadow>
@@ -225,11 +264,10 @@ export function AkashicBook3D() {
           </mesh>
         </group>
 
-        {/* Static Left Pages Block */}
         <mesh position={[-1.4, 0.05, 0]} material={paperBlockMaterial} castShadow receiveShadow>
           <boxGeometry args={[2.7, 3.9, 0.1]} />
           <group position={[0, 0, 0.051]}>
-             <ManuscriptPage isBack={false} />
+             <ManuscriptPage isBack={false} shlokaIndex={8} />
           </group>
         </mesh>
 
@@ -237,7 +275,7 @@ export function AkashicBook3D() {
         <mesh position={[1.4, 0.05, 0]} material={paperBlockMaterial} castShadow receiveShadow>
           <boxGeometry args={[2.7, 3.9, 0.1]} />
           <group position={[0, 0, 0.051]}>
-             <ManuscriptPage isBack={false} />
+             <ManuscriptPage isBack={false} shlokaIndex={9} />
           </group>
         </mesh>
 

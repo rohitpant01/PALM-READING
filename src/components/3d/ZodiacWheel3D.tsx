@@ -36,6 +36,8 @@ export function ZodiacWheel3D() {
     roughness: 0.5,
   });
 
+  const { viewport } = useThree();
+
   return (
     <Float speed={1} rotationIntensity={0.1} floatIntensity={0.2}>
       {/* Add localized lighting to make the antique gold pop */}
@@ -43,8 +45,8 @@ export function ZodiacWheel3D() {
       <directionalLight position={[5, 10, 5]} intensity={1.5} color="#FCFBF7" castShadow />
       <directionalLight position={[-5, -5, -5]} intensity={0.5} color="#C7A66A" />
 
-      {/* Scale down to 0.4 and push back to fit inside the 500px container beautifully */}
-      <group ref={groupRef} rotation={[-0.4, 0.3, 0]} scale={0.4} position={[0, 0, -1]}>
+      {/* Responsive scaling based on viewport width */}
+      <group ref={groupRef} rotation={[-0.4, 0.3, 0]} scale={(viewport.width < 4) ? 0.25 : 0.4} position={[0, 0, -1]}>
         
         {/* Main Base Plate */}
         <mesh material={darkBrass} castShadow receiveShadow position={[0, 0, -0.2]}>

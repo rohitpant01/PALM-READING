@@ -108,7 +108,7 @@ function CelestialOrrery() {
   const ring2Ref = useRef<THREE.Mesh>(null);
   const ring3Ref = useRef<THREE.Mesh>(null);
   
-  const { mouse } = useThree();
+  const { mouse, viewport } = useThree();
   const targetRotation = useRef({ x: 0, y: 0 });
 
   useFrame(() => {
@@ -126,8 +126,12 @@ function CelestialOrrery() {
     }
   });
 
+  const isMobile = viewport.width < 5;
+  const orreryPosition = isMobile ? [0, 2, -7] : [4, 0, -5];
+  const orreryScale = isMobile ? 0.6 : 1;
+
   return (
-    <group ref={orreryRef} position={[4, 0, -5]}>
+    <group ref={orreryRef} position={orreryPosition as [number, number, number]} scale={orreryScale}>
       <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
         
         {/* Central Object (The Sun / Moon focus) */}

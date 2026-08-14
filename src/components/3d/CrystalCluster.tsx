@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { MeshTransmissionMaterial, Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { useReducedMotion } from 'framer-motion';
@@ -10,6 +10,7 @@ export function CrystalCluster() {
   const groupRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const { viewport } = useThree();
 
   // Crystal geometries
   // We use Icosahedron geometry heavily modified or just simple cylinders to simulate raw quartz points
@@ -54,6 +55,7 @@ export function CrystalCluster() {
         ref={groupRef}
         onPointerOver={() => setHovered(true)} 
         onPointerOut={() => setHovered(false)}
+        scale={(viewport.width < 4) ? 0.6 : 1.0}
       >
         {/* Center large crystal (Clear/Warm Quartz) */}
         <mesh geometry={crystalGeo1} position={[0, 0.5, 0]} castShadow receiveShadow>

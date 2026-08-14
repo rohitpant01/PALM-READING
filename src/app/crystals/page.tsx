@@ -106,13 +106,15 @@ export default async function CrystalsPage() {
                     </div>
                   </div>
                   
+                  <Link href={`/crystals/${product.slug}`} className="absolute inset-0 z-20">
+                    <span className="sr-only">View {product.name}</span>
+                  </Link>
+                  
                   {/* Hover Overlay Button */}
-                  <div className="absolute inset-0 bg-background/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6">
-                    <Link href={`/crystals/${product.slug}`} className="w-full">
-                      <Button variant="secondary" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-medium tracking-wide translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                        View Crystal
-                      </Button>
-                    </Link>
+                  <div className="absolute inset-0 z-10 bg-background/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-6">
+                    <div className="w-full bg-primary text-primary-foreground font-medium tracking-wide translate-y-4 group-hover:translate-y-0 transition-all duration-500 h-10 px-4 py-2 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background shadow-[0_0_15px_rgba(212,175,55,0.3)] border border-primary/20">
+                      View Crystal
+                    </div>
                   </div>
                 </div>
               </FadeIn>

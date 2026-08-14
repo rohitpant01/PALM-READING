@@ -7,7 +7,8 @@ import {
   MessageSquare, 
   FileText,
   LogOut,
-  Users
+  Users,
+  Package
 } from 'lucide-react';
 import { signOutAction } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,7 @@ export default async function AdminLayout({
 
   const navItems = [
     { name: 'Overview', href: '/admin', icon: LayoutDashboard },
+    { name: 'Orders', href: '/admin/orders', icon: Package },
     { name: 'Users', href: '/admin/users', icon: Users },
     { name: 'Bookings', href: '/admin/bookings', icon: Calendar },
     { name: 'Tarot Chat', href: '/admin/readings', icon: MessageSquare },

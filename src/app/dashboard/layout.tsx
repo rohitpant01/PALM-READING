@@ -6,7 +6,8 @@ import {
   MessageSquare, 
   FileText, 
   LogOut, 
-  User as UserIcon 
+  User as UserIcon,
+  Package
 } from 'lucide-react';
 import { signOutAction } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ export default async function DashboardLayout({
 
   const navItems = [
     { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+    { name: 'My Orders', href: '/dashboard/orders', icon: Package },
     { name: 'My Readings', href: '/dashboard/readings', icon: MessageSquare },
     { name: 'Numerology Reports', href: '/dashboard/reports', icon: FileText },
   ];

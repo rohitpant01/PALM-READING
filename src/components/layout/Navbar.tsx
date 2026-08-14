@@ -8,6 +8,8 @@ import {
 } from "@/components/ui/sheet";
 import { createClient } from "@/lib/supabase/server";
 
+import { CartIcon } from "@/components/layout/CartIcon";
+
 export async function Navbar() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -31,6 +33,7 @@ export async function Navbar() {
     { href: "/services", label: "Services" },
     { href: "/about", label: "About" },
     { href: "/crystals", label: "Crystals" },
+    { href: "/reviews", label: "Reviews" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -55,6 +58,7 @@ export async function Navbar() {
           ))}
         </nav>
         <div className="flex items-center space-x-4">
+          <CartIcon />
           <div className="hidden md:flex space-x-2 items-center">
             {user ? (
               <Link href={dashboardHref} className={buttonVariants({ variant: "ghost", className: "text-foreground hover:text-primary hover:bg-primary/10" })}>

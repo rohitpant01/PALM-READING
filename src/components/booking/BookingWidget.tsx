@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { PriceDisplay } from "@/components/services/PriceDisplay";
 import { getSlotsAction, holdSlotAction } from "@/app/actions/booking";
+import { useCartStore } from "@/lib/store/cartStore";
 
 interface BookingWidgetProps {
   service: any;
@@ -58,6 +59,8 @@ export function BookingWidget({ service }: BookingWidgetProps) {
     }
   };
 
+  const addItem = useCartStore((state) => state.addItem);
+
   const handleContinue = () => {
     if (!selectedVariant) return;
 
@@ -74,14 +77,34 @@ export function BookingWidget({ service }: BookingWidgetProps) {
         );
         
         if (res.success) {
-          router.push(`/checkout?service_id=${service.id}&variant_id=${selectedVariant.id}&slot_id=${res.slotId}`);
+          addItem({
+            type: "service",
+            itemId: service.id,
+            variantId: selectedVariant.id,
+            slotId: res.slotId,
+            name: service.name,
+            variantName: selectedVariant.name,
+            price: selectedVariant.current_price,
+            compareAtPrice: selectedVariant.compare_at_price,
+            quantity: 1,
+            dateString: format(new Date(selectedSlot.startAt), "MMM d, h:mm a")
+          });
         } else {
           setErrorMsg(res.error || "Failed to hold slot");
           if (date) handleDateSelect(date);
         }
       });
     } else {
-      router.push(`/checkout?service_id=${service.id}&variant_id=${selectedVariant.id}`);
+      addItem({
+        type: "service",
+        itemId: service.id,
+        variantId: selectedVariant.id,
+        name: service.name,
+        variantName: selectedVariant.name,
+        price: selectedVariant.current_price,
+        compareAtPrice: selectedVariant.compare_at_price,
+        quantity: 1
+      });
     }
   };
 

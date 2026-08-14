@@ -61,7 +61,7 @@ function Gemstone({ color, position, index }: { color: string, position: [number
 
 export function ChakraStones3D() {
   const groupRef = useRef<THREE.Group>(null);
-  const { mouse } = useThree();
+  const { mouse, viewport } = useThree();
   const targetRotation = useRef({ x: 0, y: 0 });
 
   useFrame(() => {
@@ -77,7 +77,7 @@ export function ChakraStones3D() {
 
   return (
     <Float speed={1} rotationIntensity={0.1} floatIntensity={0.2}>
-      <group ref={groupRef}>
+      <group ref={groupRef} scale={(viewport.width < 4) ? 0.6 : 1.0}>
         {/* Arrange vertically from bottom to top */}
         {chakraColors.map((color, index) => {
           const yPos = (index - 3) * 1.2; // Centers around 0

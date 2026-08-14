@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { useReducedMotion } from 'framer-motion';
@@ -10,6 +10,7 @@ export function TarotCard3D() {
   const cardRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const { viewport } = useThree();
 
   // Materials
   const paperMaterial = new THREE.MeshStandardMaterial({
@@ -59,6 +60,7 @@ export function TarotCard3D() {
       ref={cardRef} 
       onPointerOver={() => setHovered(true)} 
       onPointerOut={() => setHovered(false)}
+      scale={(viewport.width < 4) ? 0.6 : 1.0}
     >
       {/* Main Card Body (Realistic thickness and slight bevel) */}
       <RoundedBox args={[2, 3.5, 0.05]} radius={0.05} smoothness={4}>

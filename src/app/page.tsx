@@ -79,7 +79,7 @@ export default function Home() {
       </section>
 
       {/* 2. TAROT SECTION */}
-      <section className="w-full min-h-[80vh] py-32 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
+      <section className="w-full py-16 md:py-24 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
         <div className="container px-4 md:px-8 mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10">
           <div className="w-full lg:w-1/2 h-[500px] relative">
             <SceneWrapper environment="studio">
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* 3. ASTROLOGY SECTION */}
-      <section className="w-full min-h-[80vh] py-32 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10">
+      <section className="w-full py-16 md:py-24 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10">
         <div className="container px-4 md:px-8 mx-auto flex flex-col lg:flex-row-reverse items-center gap-16 relative z-10">
           <div className="w-full lg:w-1/2 h-[500px] relative">
             <SceneWrapper environment="studio">
@@ -130,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* 4. HEALING SECTION */}
-      <section className="w-full min-h-[80vh] py-32 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
+      <section className="w-full py-16 md:py-24 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
         <div className="container px-4 md:px-8 mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10">
           <div className="w-full lg:w-1/2 h-[600px] relative">
             <SceneWrapper environment="studio">
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* 5. AKASHIC RECORDS SECTION */}
-      <section className="w-full min-h-[80vh] py-32 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10">
+      <section className="w-full py-16 md:py-24 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10">
         <div className="container px-4 md:px-8 mx-auto flex flex-col lg:flex-row-reverse items-center gap-16 relative z-10">
           <div className="w-full lg:w-1/2 h-[500px] relative">
             <SceneWrapper environment="studio">
@@ -180,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* 6. CRYSTAL SHOP SECTION */}
-      <section className="w-full min-h-[80vh] py-32 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
+      <section className="w-full py-16 md:py-24 relative overflow-hidden bg-transparent border-t border-[#C7A66A]/10">
         <div className="container px-4 md:px-8 mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10">
           <div className="w-full lg:w-1/2 h-[500px] relative">
             <SceneWrapper environment="studio">
@@ -205,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* 7. CTA SECTION (CELESTIAL PORTAL) */}
-      <section className="w-full min-h-[70vh] py-32 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10 flex flex-col items-center justify-center text-center">
+      <section className="w-full py-24 md:py-32 relative overflow-hidden bg-[#FAFAF8] border-t border-[#C7A66A]/10 flex flex-col items-center justify-center text-center">
         <div className="absolute inset-0 z-0 pointer-events-auto">
           <SceneWrapper environment="studio">
             <CelestialPortal3D />

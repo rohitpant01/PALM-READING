@@ -7,7 +7,7 @@ import * as THREE from "three";
 
 export function CelestialPortal3D() {
   const groupRef = useRef<THREE.Group>(null);
-  const { mouse } = useThree();
+  const { mouse, viewport } = useThree();
   const targetRotation = useRef({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
@@ -50,6 +50,7 @@ export function CelestialPortal3D() {
       ref={groupRef}
       onPointerOver={() => setHovered(true)}
       onPointerOut={() => setHovered(false)}
+      scale={(viewport.width < 4) ? 0.6 : 1.0}
     >
       
       {/* Arch Structure */}

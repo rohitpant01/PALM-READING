@@ -12,6 +12,7 @@ import {
   Sparkles, Star, Zap, Shield, Moon, Sun, 
   ArrowRight, Info, CheckCircle2, Eye
 } from 'lucide-react';
+import { AddToCartButton } from '@/components/crystals/AddToCartButton';
 
 interface CrystalPageProps {
   params: {
@@ -95,9 +96,14 @@ export default async function CrystalDetailPage({ params }: CrystalPageProps) {
                     <div className="text-4xl font-serif">₹755</div>
                   )}
                 </div>
-                <Button size="lg" className="rounded-full h-14 px-8 bg-primary text-primary-foreground hover:bg-primary/90 text-lg shadow-[0_0_40px_rgba(var(--primary),0.3)]">
-                  Acquire Crystal
-                </Button>
+                
+                {variant && (
+                  <AddToCartButton 
+                    product={product} 
+                    variant={variant} 
+                    imageUrl={imageUrl} 
+                  />
+                )}
               </div>
             </div>
           </FadeIn>
